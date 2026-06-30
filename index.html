@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121316">
+    <title>Symphony - Premium Stim Engine</title>
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container fade-in">
+        <h1>Symphony</h1>
+        <p class="subtitle">A premium stim engine designed for mental clarity, crafted with minimalist precision and haptic elegance.</p>
+        
+        <button class="btn-premium" id="enterBtn">Enter Experience</button>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('SW Registration failed:', err);
+                });
+            });
+        }
+
+        document.getElementById('enterBtn').addEventListener('click', () => {
+            if(navigator.vibrate) navigator.vibrate(15);
+            
+            document.body.style.opacity = 0;
+            document.body.style.transition = 'opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1)';
+            setTimeout(() => {
+                window.location.href = 'app.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>

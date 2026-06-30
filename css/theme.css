@@ -1,0 +1,295 @@
+:root {
+    --bg-color: #121316;
+    --text-color: #F9F6F0; /* Warm Ivory */
+    --accent-gold: #D4AF37; /* Champagne Gold */
+    --accent-gold-light: #E5D3B3;
+    --accent-green: #8A9A86; /* Sage Green */
+    
+    --transition-smooth: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    -webkit-user-select: none;
+    user-select: none; /* Prevent text selection for app-like feel */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Minimalist Utilities */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Elegant Buttons */
+.btn-premium {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    padding: 14px 36px;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    outline: none;
+    margin-top: 40px;
+}
+
+.btn-premium:hover, .btn-premium:focus {
+    background: var(--accent-gold);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Specific to App */
+.focus-ring-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.03);
+    z-index: 1000;
+}
+
+.focus-ring-progress {
+    height: 100%;
+    background: var(--accent-gold);
+    width: 0%;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.selector-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 50px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.selector-item {
+    padding: 22px;
+    border: 1px solid rgba(249, 246, 240, 0.08);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+    font-weight: 300;
+    position: relative;
+    overflow: hidden;
+}
+
+.selector-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(249, 246, 240, 0.03);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.selector-item:hover::before {
+    opacity: 1;
+}
+
+.selector-item:hover {
+    border-color: rgba(249, 246, 240, 0.3);
+    transform: translateY(-2px);
+}
+
+.selector-item.active {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+.selector-item.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-gold);
+}
+
+.playables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin-top: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.playables-grid.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.playable-card {
+    border: 1px solid rgba(249, 246, 240, 0.06);
+    padding: 35px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+    background: rgba(255,255,255,0.01);
+}
+
+.playable-card:hover {
+    border-color: rgba(249, 246, 240, 0.2);
+    background: rgba(255,255,255,0.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transform: translateY(-4px);
+}
+
+.playable-card.overwhelmed:hover { border-color: var(--accent-green); }
+.playable-card.stuck:hover { border-color: var(--accent-gold); }
+.playable-card.deep-focus:hover { border-color: var(--accent-gold-light); }
+
+.playable-title {
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 1.2px;
+}
+
+.playable-desc {
+    font-size: 0.9rem;
+    color: rgba(249, 246, 240, 0.45);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+h1 {
+    font-weight: 200;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+    font-size: 3rem;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-weight: 200;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+.state-title {
+    align-self: flex-start;
+}
+
+.state-subtitle {
+    align-self: flex-start;
+    color: rgba(249, 246, 240, 0.5);
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+p.subtitle {
+    color: rgba(249, 246, 240, 0.5);
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+/* Playable Host */
+.playable-host {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    background: var(--bg-color);
+    display: none;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.playable-host.active {
+    display: block;
+    opacity: 1;
+}
+
+.playable-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 2.5rem;
+    font-weight: 200;
+    cursor: pointer;
+    z-index: 2001;
+    display: none;
+    transition: var(--transition-smooth);
+    opacity: 0;
+}
+
+.playable-close.active {
+    display: block;
+    opacity: 0.6;
+}
+
+.playable-close:hover {
+    color: var(--accent-gold);
+    transform: scale(1.1);
+    opacity: 1;
+}

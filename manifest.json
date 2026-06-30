@@ -1,0 +1,11 @@
+{
+    "name": "Symphony - Premium Stim Engine",
+    "short_name": "Symphony",
+    "description": "A minimalist, high-end stim engine for mental clarity.",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#121316",
+    "theme_color": "#121316",
+    "orientation": "portrait-primary",
+    "icons": []
+}

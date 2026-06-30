@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121316">
+    <title>Dashboard | Symphony</title>
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="focus-ring-container">
+        <div class="focus-ring-progress" id="focusRing"></div>
+    </div>
+
+    <div class="app-container fade-in">
+        <h2 class="state-title">Select your state</h2>
+        <p class="state-subtitle">How is your mind feeling right now?</p>
+
+        <div class="selector-container" id="stateSelector">
+            <div class="selector-item" data-state="overwhelmed">Overwhelmed</div>
+            <div class="selector-item" data-state="stuck">Stuck</div>
+            <div class="selector-item" data-state="deep-focus">Deep Focus</div>
+        </div>
+
+        <div class="playables-grid" id="playablesGrid">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <script src="js/audio_engine.js"></script>
+    <script src="js/core.js"></script>
+    
+    <div id="playableHost" class="playable-host"></div>
+    <button id="closePlayableBtn" class="playable-close">×</button>
+</body>
+</html>
